@@ -2,10 +2,18 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { IconClose } from './Icons.jsx';
 
-export function Sheet({ title, onClose, children }) {
+/**
+ * dismissible=false : ni le fond ni Échap ne ferment le panneau (écran de bienvenue),
+ * seul le bouton × le fait.
+ */
+export function Sheet({ title, onClose, children, dismissible = true }) {
   const ref = useRef(null);
+  // Le fond ne ferme le panneau que si le clic y a aussi commencé. Sinon, sélectionner
+  // le texte d'un champ à la souris et relâcher hors du panneau fermerait le formulaire
+  // (le navigateur envoie alors le « click » au fond). Voir Docs/KNOWLEDGES.md, K-005.
+  const pressedOnBackdrop = useRef(false);
   useEffect(() => {
-    const onKey = (e) => e.key === 'Escape' && onClose();
+    const onKey = (e) => dismissible && e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKey);
     const prev = document.activeElement;
     // Le formulaire a pu placer le curseur dans un champ : on ne le lui reprend pas.
@@ -18,7 +26,12 @@ export function Sheet({ title, onClose, children }) {
     };
   }, []);
   return (
-    <div class="sheet-backdrop" onClick={(e) => e.target === e.currentTarget && onClose()}>
+    <div class="sheet-backdrop"
+      onPointerDown={(e) => { pressedOnBackdrop.current = e.target === e.currentTarget; }}
+      onClick={(e) => {
+        if (dismissible && pressedOnBackdrop.current && e.target === e.currentTarget) onClose();
+        pressedOnBackdrop.current = false;
+      }}>
       <section class="sheet" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
         <header class="sheet-head">
           <h2>{title}</h2>

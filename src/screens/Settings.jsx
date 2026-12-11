@@ -180,7 +180,7 @@ export function AccountSheet({ item, onClose, firstRun = false }) {
   }
 
   return (
-    <Sheet title={firstRun ? 'Bienvenue dans Budgora' : item ? 'Modifier le compte' : 'Nouveau compte'} onClose={onClose}>
+    <Sheet title={firstRun ? 'Bienvenue dans Budgora' : item ? 'Modifier le compte' : 'Nouveau compte'} onClose={onClose} dismissible={!firstRun}>
       <form class="form" onSubmit={guard(submit)} noValidate>
         {firstRun && <p class="muted">Indiquez le solde actuel de votre compte et votre découvert autorisé. Vous pourrez les modifier dans Réglages.</p>}
         <label class="field"><span>Nom du compte</span>
