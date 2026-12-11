@@ -15,7 +15,7 @@ Budgora est une web app de suivi de budget personnel, pensée d'abord pour un t�
 | OCR | Tesseract.js (langue `fra`) | 7.0.0 | Lecture du texte des tickets dans le navigateur |
 | Police | @fontsource-variable/manrope | 5.3.2 | Police embarquée (pas d'appel à Google Fonts) |
 | Tests | Vitest | 5.1.2 | Tests de la logique budgétaire et de l'analyse des tickets |
-| Hébergement | — | — | À préciser (HTTPS requis pour installation et notifications) |
+| Hébergement | GitHub Pages + GitHub Actions | — | https://gerarbolo.github.io/budgora/, publié à chaque envoi sur `main` |
 
 ## Dépendances et bibliothèques
 | Bibliothèque | Version | Utilisée par (module) | Pourquoi |
@@ -105,7 +105,8 @@ flowchart LR
 4. **Prélèvement récurrent** : la règle porte un jour du mois (le 31 devient le dernier jour des mois courts) et un mois de départ. Chaque échéance passée devient une opération liée (`recurringId`, `recurringMonth`). Une échéance supprimée est mémorisée dans `rule.skipped` pour ne pas être recréée.
 
 ## Configuration et environnements
-- Aucune variable d'environnement.
+- `BASE_PATH` (build uniquement) : chemin de publication. `/` en local, `/budgora/` sur GitHub Pages (fixé par le workflow). Tous les chemins de l'app en dépendent : `index.html` (`%BASE_URL%`), manifeste (`start_url`, `scope`), icônes des notifications (`import.meta.env.BASE_URL`).
+- `.github/workflows/deploy.yml` : à chaque envoi sur `main`, GitHub lance `npm ci`, `npm test` puis `npm run build`, et publie `dist/` sur Pages. Si les tests échouent, rien n'est publié.
 - `npm run dev` : serveur de dev (ouvert sur le réseau local avec `--host`).
 - `npm run build` : version de production dans `dist/` (service worker généré).
 - `npm test` : tests Vitest.
@@ -120,9 +121,10 @@ flowchart LR
 | 2026-12-11 | Montants en centimes entiers | Pas d'erreur d'arrondi flottant | Nombres décimaux |
 | 2026-12-11 | Preact + CSS maison, sans bibliothèque UI | Légèreté sur mobile, design sur mesure | React + kit de composants |
 | 2026-12-11 | Graphiques en SVG maison | Deux graphiques simples, pas besoin d'une bibliothèque | Chart.js, Recharts |
+| 2026-12-11 | GitHub Pages, dépôt rendu public | Https gratuit, requis par Android ; mise en ligne automatique | Dépôt public séparé ne contenant que la version compilée ; GitHub Pro ; Netlify |
 | 2026-12-11 | Pas de synchronisation bancaire | Exige un agrégateur agréé DSP2, payant et complexe | Import de relevé CSV, envisagé plus tard |
 
 ## À préciser
-- Hébergement HTTPS pour l'usage réel sur téléphone (installation, notifications).
+- Le navigateur intégré à l'app Claude refuse les service workers (« An unknown error occurred when fetching the script »). Le mode hors ligne doit donc être vérifié dans Chrome ou sur le téléphone.
 - Intégrer le moteur OCR et la langue française à l'app pour ne plus dépendre d'un CDN au premier scan.
 - Stratégie de migration de schéma IndexedDB quand le modèle évoluera.

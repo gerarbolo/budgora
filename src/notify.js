@@ -14,8 +14,8 @@ export async function sendAlertNotification(state, accountName, balance) {
   const copy = ALERT_COPY[state];
   const options = {
     body: `${accountName} : ${formatMoney(balance)}. ${copy.body}`,
-    icon: '/icon-192.png',
-    badge: '/icon-192.png',
+    icon: `${import.meta.env.BASE_URL}icon-192.png`,
+    badge: `${import.meta.env.BASE_URL}icon-192.png`,
     tag: `budgora-${state}`
   };
   try {

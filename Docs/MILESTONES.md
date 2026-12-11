@@ -9,10 +9,10 @@ Dernière mise à jour : 2026-12-11
 | M1 | Cœur du budget : comptes, opérations, alertes | F-001 → F-014, F-034 | 4/4 | | ✅ |
 | M2 | Récurrents, catégories, résumé | F-016 → F-028 | 3/3 | 🔍 | ✅ |
 | M3 | Tickets de caisse | F-029 → F-031 | 2/2 | | ✅ |
-| M4 | Usage réel sur téléphone *(proposé)* | F-015, F-035, F-036, F-037 | 0/3 | 🔍 | 📝 |
+| M4 | Usage réel sur téléphone | F-015, F-035, F-036, F-037 | 0/2 | 🔍 | 🚧 |
 | M5 | Lecture des tickets autonome *(proposé)* | F-032 | 0/2 | | 📝 |
 
-Statuts : 📝 À faire · 🚧 En cours · ✅ Fait
+Statuts : 📝 À faire · 🚧 En cours · ✅ Fait · ❌ Abandonnée
 
 > M0 à M3 ont été livrés ensemble le 2026-12-11 (commit `1f7d690`). Ce document les reconstitue après coup.
 > M4 et M5 sont des propositions à valider. D'autres milestones viendront du questionnaire fonctionnalités (voir les questions ouvertes dans FONCTIONNALITES.md).
@@ -126,23 +126,23 @@ Statuts : 📝 À faire · 🚧 En cours · ✅ Fait
 
 ---
 
-## M4 — Usage réel sur téléphone *(proposé, à valider)*
+## M4 — Usage réel sur téléphone
 **Objectif** : utiliser Budgora au quotidien sur le téléphone Android, installée, hors ligne et avec notifications.
 **Dépend de** : M1 à M3
 **Fonctionnalités** : F-015, F-035, F-036, F-037
 
-### M4.1 — Test sur le téléphone en réseau local · 📝
-- **Tâches** :
-  - [ ] Ouvrir l'app depuis le téléphone (même Wi-Fi que le Mac)
-  - [ ] Vérifier l'appareil photo, la lecture d'un vrai ticket et l'ergonomie au pouce
-- **Critère de fin** : une vraie dépense saisie par photo sur le téléphone.
+### M4.1 — Test sur le téléphone en réseau local · ❌ abandonnée
+- **Raison** : le navigateur Android de l'utilisateur refuse les adresses `http://192.168.x.x`. Le premier test sur téléphone passe directement par M4.2 (https).
 - **Terminée le** : —
 
-### M4.2 — Hébergement HTTPS · 📝
+### M4.2 — Hébergement HTTPS · 🚧
 - **Fonctionnalités** : F-037
 - **Tâches** :
-  - [ ] Choisir un hébergeur de site statique (à décider avec l'utilisateur)
-  - [ ] Publier `dist/`
+  - [x] Choisir l'hébergeur : GitHub Pages, dépôt public (décision de l'utilisateur)
+  - [x] Rendre l'app compatible avec le chemin `/budgora/` (`BASE_PATH`)
+  - [x] Workflow GitHub Actions : tests, build, publication
+  - [ ] Rendre le dépôt public et activer Pages (source : GitHub Actions) — à faire par l'utilisateur
+  - [ ] Envoyer sur GitHub (`git push`)
 - **Critère de fin** : l'app s'ouvre en `https://` sur le téléphone.
 - **Terminée le** : —
 
